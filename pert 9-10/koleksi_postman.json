@@ -1,0 +1,197 @@
+{
+	"info": {
+		"name": "Koleksi Pengujian REST API Buku",
+		"schema": "https://getpostman.com"
+	},
+	"item": [
+		{
+			"name": "1. Login Sukses (200)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"titut\",\n    \"password\": \"password\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/login.php",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "login.php"]
+				}
+			}
+		},
+		{
+			"name": "2. Login Password Salah (401)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"titut\",\n    \"password\": \"salah123\"\n}"
+				},
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/login.php",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "login.php"]
+				}
+			}
+		},
+		{
+			"name": "3. GET Semua Buku + API Key (200)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-API-Key",
+						"value": "abc123"
+					}
+				],
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/buku.php",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "buku.php"]
+				}
+			}
+		},
+		{
+			"name": "4. GET Buku ID Tidak Ada (404)",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "X-API-Key",
+						"value": "abc123"
+					}
+				],
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/buku.php?id=999",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "buku.php"],
+					"query": [
+						{
+							"key": "id",
+							"value": "999"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "5. POST Tambah Buku Valid + Token (201)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer b7c0dbd0d03cbf51ff1cd672c8909374dcde8f4ad9008f3b15fb2291bcd1d653"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"judul\": \"Atomic Habits\",\n    \"penulis\": \"James Clear\",\n    \"tahun\": 2018\n}"
+				},
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/buku.php",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "buku.php"]
+				}
+			}
+		},
+		{
+			"name": "6. POST Tahun Bukan 4 Digit (422)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer b7c0dbd0d03cbf51ff1cd672c8909374dcde8f4ad9008f3b15fb2291bcd1d653"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"judul\": \"Buku Tes Validasi\",\n    \"penulis\": \"Titut\",\n    \"tahun\": 24\n}"
+				},
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/buku.php",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "buku.php"]
+				}
+			}
+		},
+		{
+			"name": "7. PUT Ubah Data Buku + Token (200)",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "Bearer b7c0dbd0d03cbf51ff1cd672c8909374dcde8f4ad9008f3b15fb2291bcd1d653"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"judul\": \"Laskar Pelangi Edisi Revisi\",\n    \"penulis\": \"Andrea Hirata\",\n    \"tahun\": 2006\n}"
+				},
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/buku.php?id=1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "buku.php"],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			}
+		},
+		{
+			"name": "8. DELETE Tanpa Token Bearer (401)",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost/AA253/pert%209-10/api/buku.php?id=1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"path": ["AA253", "pert%209-10", "api", "buku.php"],
+					"query": [
+						{
+							"key": "id",
+							"value": "1"
+						}
+					]
+				}
+			}
+		}
+	]
+}
